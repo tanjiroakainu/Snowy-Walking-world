@@ -1,0 +1,182 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #c8d4e0;
+  color: #1a1a1a;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Safe area insets for notched devices */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.safe-area-left {
+  padding-left: env(safe-area-inset-left, 0);
+}
+.safe-area-right {
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* App fill viewport on mobile (dynamic height when browser UI shows/hides) */
+.app-root {
+  min-height: 100vh;
+}
+@supports (height: 100dvh) {
+  .app-root {
+    min-height: 100dvh;
+    height: 100%;
+  }
+}
+
+/* Developer / Comms 2026 panel */
+.comms-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vmin, 24px);
+  box-sizing: border-box;
+}
+.comms-panel {
+  width: 100%;
+  max-width: 460px;
+  max-height: min(88vh, 88dvh);
+  background: linear-gradient(180deg, #fafbfc 0%, #f2f4f6 100%);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.comms-panel-header {
+  flex-shrink: 0;
+  padding: clamp(16px, 4vmin, 22px) clamp(18px, 4vmin, 26px);
+  background: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(14px, 3.2vmin, 17px);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.comms-panel-header [aria-hidden] {
+  font-size: 1.2em;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+.comms-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  padding: clamp(14px, 3vmin, 20px) clamp(18px, 4vmin, 26px);
+  padding-right: clamp(10px, 2vmin, 14px);
+  font-size: clamp(12px, 2.5vmin, 14px);
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+/* Custom scrollbar for panel body */
+.comms-panel-body::-webkit-scrollbar {
+  width: 8px;
+}
+.comms-panel-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+  margin: 4px 0;
+}
+.comms-panel-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+.comms-panel-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+.comms-panel-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0.05);
+}
+.comms-panel-body section {
+  margin-bottom: 1.4em;
+  scroll-margin-bottom: 1em;
+}
+.comms-panel-body section:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 4px;
+}
+.comms-panel-body h3 {
+  margin: 0 0 0.55em;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #2c5282;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.comms-panel-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.comms-panel-links li {
+  margin-bottom: 0.25em;
+}
+.comms-panel-links a {
+  display: inline-block;
+  color: #2563eb;
+  text-decoration: none;
+  padding: 0.2em 0;
+  border-radius: 4px;
+  transition: color 0.15s ease, background 0.15s ease;
+  border-bottom: 1px solid transparent;
+}
+.comms-panel-links a:hover {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.06);
+  border-bottom-color: rgba(37, 99, 235, 0.3);
+}
+.comms-panel-services {
+  background: rgba(44, 82, 130, 0.06);
+  border: 1px solid rgba(44, 82, 130, 0.12);
+  border-radius: 12px;
+  padding: 1em 1.1em;
+  margin-top: 0.5em;
+}
+.comms-panel-footer {
+  flex-shrink: 0;
+  padding: clamp(12px, 2.5vmin, 16px) clamp(18px, 4vmin, 26px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.6);
+}
+.comms-close-btn {
+  padding: clamp(10px, 2vmin, 12px) clamp(18px, 3vmin, 22px);
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: #1a1a1a;
+  font-size: clamp(12px, 2.5vmin, 14px);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.comms-close-btn:hover {
+  background: #f5f5f5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.comms-close-btn:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="author" content="Raminder Jangao" />
+    <title>Snowy World — Walk around | Raminder Jangao</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { height: 100%; -webkit-text-size-adjust: 100%; }
+      body, #root {
+        width: 100%;
+        min-height: 100%;
+        height: 100%;
+        min-height: 100dvh;
+        overflow: hidden;
+        background: #c8d4e0;
+      }
+      @supports (height: 100dvh) {
+        body, #root { height: 100dvh; min-height: 100dvh; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
